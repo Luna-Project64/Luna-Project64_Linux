@@ -7,7 +7,7 @@ build() {
 	    -v ${DOWS}:/opt/dows \
 	    --rm -it \
 	    luna \
-	    bash -c "cmake -S ./$1/linux -B ./build/$1 -DCMAKE_BUILD_TYPE=Release && cmake --build ./build/$1" -j
+	    bash -c "cmake -S ./$1/linux -B ./build/$1 -DCMAKE_BUILD_TYPE=Release && cmake --build ./build/$1 -j12"
 }
 
 mkdir -p ./build
