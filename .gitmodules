@@ -4,3 +4,9 @@
 [submodule "SDL_GameControllerDB"]
 	path = SDL_GameControllerDB
 	url = git@github.com:mdqinc/SDL_GameControllerDB.git
+[submodule "AziAudio"]
+	path = AziAudio
+	url = git@github.com:Luna-Project64/AziAudio.git
+[submodule "GLideN64"]
+	path = GLideN64
+	url = git@github.com:Luna-Project64/GLideN64.git

@@ -1,11 +1,16 @@
 #!/bin/bash
 
-docker run \
-    -u $(id -u):$(id -g) \
-    -v ${PWD}:/workspace \
-    -v ${SDK}:/opt/dows \
-    --rm -it \
-    -e SDL_LIBRARY=/workspace/sdl-release \
-    luna \
-    /workspace/dows/scripts/bundle-release.sh
+build() {
+	docker run \
+	    -u $(id -u):$(id -g) \
+	    -v ${PWD}:/workspace \
+	    -v ${DOWS}:/opt/dows \
+	    --rm -it \
+	    luna \
+	    bash -c "cmake -S ./$1/linux -B ./build/$1 -DCMAKE_BUILD_TYPE=Release && cmake --build ./build/$1" -j
+}
+
+mkdir -p ./build
+build AziAudio
+build GLideN64
 
