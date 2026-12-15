@@ -51,7 +51,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl-dev \
     libglu1-mesa-dev \
     libgl-dev \
-    valgrind
+    valgrind \
+    libwayland-dev
 
 RUN rm -rf /var/lib/apt/lists*
 
@@ -60,6 +61,5 @@ WORKDIR /workspace
 
 RUN ln -s /usr/lib/x86_64-linux-gnu/glib-2.0 /usr/lib/glib-2.0
 
-ENTRYPOINT ["/bin/bash"]
-CMD []
+CMD ["/bin/bash"]
 
