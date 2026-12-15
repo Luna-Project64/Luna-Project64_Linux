@@ -13,4 +13,6 @@ build() {
 mkdir -p ./build
 build AziAudio
 build GLideN64
+build parallel-rsp
+build pj64-parallelrdp
 

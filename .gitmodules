@@ -10,3 +10,9 @@
 [submodule "GLideN64"]
 	path = GLideN64
 	url = git@github.com:Luna-Project64/GLideN64.git
+[submodule "parallel-rsp"]
+	path = parallel-rsp
+	url = git@github.com:Luna-Project64/parallel-rsp.git
+[submodule "pj64-parallelrdp"]
+	path = pj64-parallelrdp
+	url = git@github.com:Luna-Project64/pj64-parallelrdp.git
