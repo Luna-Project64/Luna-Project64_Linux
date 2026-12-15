@@ -22,3 +22,6 @@
 [submodule "Luna-DirectInput8"]
 	path = Luna-DirectInput8
 	url = git@github.com:Luna-Project64/Luna-DirectInput8.git
+[submodule "nrage-input"]
+	path = nrage-input
+	url = git@github.com:Luna-Project64/nrage-input.git
