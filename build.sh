@@ -72,5 +72,5 @@ strip_symbols() {
 		objcopy --add-gnu-debuglink="$dbg" "$f"
 	done
 }
-# strip_symbols
+strip_symbols
 
