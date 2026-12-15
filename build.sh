@@ -15,4 +15,6 @@ build AziAudio
 build GLideN64
 build parallel-rsp
 build pj64-parallelrdp
+build LMapper
+build Luna-DirectInput8
 

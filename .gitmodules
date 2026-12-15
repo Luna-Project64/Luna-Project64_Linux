@@ -16,3 +16,9 @@
 [submodule "pj64-parallelrdp"]
 	path = pj64-parallelrdp
 	url = git@github.com:Luna-Project64/pj64-parallelrdp.git
+[submodule "LMapper"]
+	path = LMapper
+	url = git@github.com:Luna-Project64/LMapper.git
+[submodule "Luna-DirectInput8"]
+	path = Luna-DirectInput8
+	url = git@github.com:Luna-Project64/Luna-DirectInput8.git
