@@ -56,3 +56,17 @@ cp ./build/Luna-Project64/libluna.so ./release
 cp ./build/Luna-Project64/luna.res ./release
 cp ./build/Luna-Project64/Project64 ./release
 
+rm -rf ./release-debug
+find ./release -type f | while read -r f; do
+	[[ "$(head -c4 "$f" | tr -d '\0')" == $'\x7f'ELF ]] || continue
+	id=$(readelf -n "$f" 2>/dev/null | sed -n 's/.*Build ID: *//p')
+	if [[ -z "$id" ]]; then
+		echo "warning: no build-id in $f, skipping strip" >&2
+		continue
+	fi
+	dbg=./release-debug/.build-id/${id:0:2}/${id:2}.debug
+	mkdir -p "$(dirname "$dbg")"
+	objcopy --only-keep-debug --compress-debug-sections=zlib "$f" "$dbg"
+	strip --strip-all "$f"
+	objcopy --add-gnu-debuglink="$dbg" "$f"
+done
