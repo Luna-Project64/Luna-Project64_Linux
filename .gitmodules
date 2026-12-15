@@ -25,3 +25,6 @@
 [submodule "nrage-input"]
 	path = nrage-input
 	url = git@github.com:Luna-Project64/nrage-input.git
+[submodule "Luna-Project64"]
+	path = Luna-Project64
+	url = git@github.com:Luna-Project64/Luna-Project64.git
