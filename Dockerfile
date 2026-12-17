@@ -24,6 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     clang-format-17 \
     clang \
     lld \
+    llvm \
     bison \
     flex \
     libx11-dev \
@@ -60,6 +61,8 @@ RUN mkdir -p /workspace
 WORKDIR /workspace
 
 RUN ln -s /usr/lib/x86_64-linux-gnu/glib-2.0 /usr/lib/glib-2.0
+
+RUN ln -s /usr/lib/llvm-18/bin/llvm-ar /usr/local/bin/llvm-ar && ln -s /usr/lib/llvm-18/bin/llvm-ranlib /usr/local/bin/llvm-ranlib
 
 CMD ["/bin/bash"]
 

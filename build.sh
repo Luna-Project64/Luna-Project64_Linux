@@ -1,13 +1,26 @@
 #!/bin/bash
+set -eu
 
-build() {
+# $1 = project, $2 = extra compiler flags
+build_with() {
+	CFLAGS="-flto=thin -fmerge-all-constants -fsplit-lto-unit -fwhole-program-vtables $2"
+	LFLAGS="-fuse-ld=lld -flto=thin -Wl,--lto-O3 -Wl,--thinlto-jobs=all -Wl,-mllvm,-disable-auto-upgrade-debug-info -Wl,--no-dependent-libraries -Wl,--undefined-version -Wl,--allow-shlib-undefined"
 	docker run \
 	    -u $(id -u):$(id -g) \
 	    -v ${PWD}:/workspace \
 	    -v ${DOWS}:/opt/dows \
 	    --rm \
 	    luna \
-	    bash -c "cmake -S ./$1/linux -B ./build/$1 -DCMAKE_BUILD_TYPE=Release && cmake --build ./build/$1 -j12"
+	    bash -c "cmake -S ./$1/linux -B ./build/$1 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=\"${CFLAGS}\" -DCMAKE_C_FLAGS=\"${CFLAGS}\" -DCMAKE_EXE_LINKER_FLAGS=\"${LFLAGS}\" -DCMAKE_SHARED_LINKER_FLAGS=\"${LFLAGS}\" && cmake --build ./build/$1 -j12"
+}
+
+build() {
+	build_with "$1" "-ffast-math"
+}
+
+# duktape refuses to compile with -ffast-math
+build_nofast() {
+	build_with "$1" ""
 }
 
 publish() {
@@ -36,7 +49,7 @@ build pj64-parallelrdp
 build LMapper
 build Luna-DirectInput8
 build nrage-input
-build Luna-Project64
+build_nofast Luna-Project64
 
 rm -rf ./release
 cp -r ./template ./release
