@@ -3,6 +3,11 @@
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
+ARG LLVM_VERSION=23
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gpg \
+    && curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm.gpg \
+    && echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-${LLVM_VERSION} main" > /etc/apt/sources.list.d/llvm.list
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     curl \
@@ -22,9 +27,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev \
     libfontconfig1-dev \
     clang-format-17 \
-    clang \
-    lld \
-    llvm \
+    clang-${LLVM_VERSION} \
+    lld-${LLVM_VERSION} \
+    llvm-${LLVM_VERSION} \
     bison \
     flex \
     libx11-dev \
@@ -42,7 +47,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxkbcommon-dev \
     libxkbregistry-dev \
     libvulkan-dev \
-    libclang-rt-dev \
+    libclang-rt-${LLVM_VERSION}-dev \
     libdbus-1-dev \
     libasound2-dev \
     libpulse-dev \
@@ -62,7 +67,15 @@ WORKDIR /workspace
 
 RUN ln -s /usr/lib/x86_64-linux-gnu/glib-2.0 /usr/lib/glib-2.0
 
-RUN ln -s /usr/lib/llvm-18/bin/llvm-ar /usr/local/bin/llvm-ar && ln -s /usr/lib/llvm-18/bin/llvm-ranlib /usr/local/bin/llvm-ranlib
+RUN update-alternatives --install /usr/bin/clang clang /usr/bin/clang-${LLVM_VERSION} 100 \
+        --slave /usr/bin/clang++ clang++ /usr/bin/clang++-${LLVM_VERSION} \
+        --slave /usr/bin/clang-cpp clang-cpp /usr/bin/clang-cpp-${LLVM_VERSION} \
+    && update-alternatives --install /usr/bin/ld.lld ld.lld /usr/bin/ld.lld-${LLVM_VERSION} 100 \
+        --slave /usr/bin/lld lld /usr/bin/lld-${LLVM_VERSION} \
+    && update-alternatives --install /usr/bin/llvm-ar llvm-ar /usr/bin/llvm-ar-${LLVM_VERSION} 100 \
+        --slave /usr/bin/llvm-ranlib llvm-ranlib /usr/bin/llvm-ranlib-${LLVM_VERSION} \
+        --slave /usr/bin/llvm-nm llvm-nm /usr/bin/llvm-nm-${LLVM_VERSION} \
+        --slave /usr/bin/llvm-strip llvm-strip /usr/bin/llvm-strip-${LLVM_VERSION}
 
 CMD ["/bin/bash"]
 
