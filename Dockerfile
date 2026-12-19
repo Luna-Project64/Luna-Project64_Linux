@@ -25,6 +25,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-dev \
     libfreetype-dev \
     libpng-dev \
+    libjpeg-dev \
+    libtiff-dev \
     libfontconfig1-dev \
     clang-format-17 \
     clang-${LLVM_VERSION} \
@@ -58,7 +60,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglu1-mesa-dev \
     libgl-dev \
     valgrind \
-    libwayland-dev
+    libwayland-dev \
+    libcurl4-openssl-dev
 
 RUN rm -rf /var/lib/apt/lists*
 
