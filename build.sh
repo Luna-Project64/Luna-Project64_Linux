@@ -4,7 +4,7 @@ set -eu
 # $1 = project, $2 = extra compiler flags
 build_with() {
 	CFLAGS="-flto=thin -fsplit-lto-unit -fwhole-program-vtables $2"
-	LFLAGS="-fuse-ld=lld -flto=thin -Wl,--lto-O3 -Wl,--thinlto-jobs=all -Wl,-mllvm,-disable-auto-upgrade-debug-info -Wl,--no-dependent-libraries -Wl,--undefined-version -Wl,--allow-shlib-undefined"
+	LFLAGS="-fuse-ld=lld -flto=thin -Wl,--lto-O3 -Wl,--thinlto-jobs=all -Wl,-mllvm,-disable-auto-upgrade-debug-info -Wl,--no-dependent-libraries"
 	docker run \
 	    -u $(id -u):$(id -g) \
 	    -v ${PWD}:/workspace \
