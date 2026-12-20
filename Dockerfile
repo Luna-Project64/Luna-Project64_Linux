@@ -61,7 +61,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl-dev \
     valgrind \
     libwayland-dev \
-    libcurl4-openssl-dev
+    libcurl4-openssl-dev \
+    file
 
 RUN rm -rf /var/lib/apt/lists*
 
