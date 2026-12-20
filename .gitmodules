@@ -28,3 +28,6 @@
 [submodule "Luna-Project64"]
 	path = Luna-Project64
 	url = git@github.com:Luna-Project64/Luna-Project64.git
+[submodule "RAIntegration"]
+	path = RAIntegration
+	url = git@github.com:aglab2/RAIntegration.git

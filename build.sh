@@ -48,6 +48,7 @@ build pj64-parallelrdp
 build LMapper
 build Luna-DirectInput8
 build nrage-input
+build RAIntegration
 build_nofast Luna-Project64
 
 rm -rf ./release
@@ -66,6 +67,8 @@ publish RSP parallel-rsp
 
 cp ./build/Luna-Project64/libluna.so ./release
 cp ./build/Luna-Project64/luna.res ./release
+cp ./build/RAIntegration/libra.so ./release
+cp ./build/RAIntegration/ra.res ./release
 cp ./build/Luna-Project64/Project64 ./release
 
 strip_symbols() {
