@@ -55,6 +55,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpulse-dev \
     libjack-dev \
     libsndio-dev \
+    libpipewire-0.3-dev \
+    libudev-dev \
     libusb-1.0-0-dev \
     libssl-dev \
     libglu1-mesa-dev \
