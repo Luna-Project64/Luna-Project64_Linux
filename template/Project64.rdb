@@ -2856,6 +2856,7 @@ ViRefresh=1800
 Good Name=Indiana Jones and the Infernal Machine (U)
 Internal Name=Indiana Jones
 Status=Compatible
+Accurate PI DMA=1
 AudioResetOnLoad=Yes
 Fast SP=No
 Linking=Off
