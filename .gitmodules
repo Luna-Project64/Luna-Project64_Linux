@@ -1,9 +1,6 @@
 [submodule "dows"]
 	path = dows
 	url = git@github.com:aglab2/dows.git
-[submodule "SDL_GameControllerDB"]
-	path = SDL_GameControllerDB
-	url = git@github.com:mdqinc/SDL_GameControllerDB.git
 [submodule "AziAudio"]
 	path = AziAudio
 	url = git@github.com:Luna-Project64/AziAudio.git
