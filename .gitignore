@@ -1,3 +1,5 @@
 build
 release
-release-debug/
+release-debug
+_testing
+_scripts
