@@ -10,15 +10,15 @@ CHANGELOG:
 -- v3.7.4 --
 	- Added native Linux build of the emulator, available at https://github.com/Luna-Project64/Luna-Project64_Linux/releases
 	- Upped GLideN64 to 4.4.0
-		* Added native DirectX 11 renderer without ANGLE, used by default.
+		* Added native DirectX 11 renderer without ANGLE.
 		* Much faster vertex processing and texture loading.
-		* Screenshots no longer stall the game.
+		* Screenshots no longer stall the game. (thanks MuratoreEd)
 		* Fixed status bar being drawn over on DirectX 11 (thanks MuratoreEd)
 	- Improved frame pacing, added optional NTSC 59.94 FPS mode. (thanks MuratoreEd)
-	- Display the frames per second the game really renders by default. (thanks MuratoreEd)
+	- Display the frames per second the game really renders. (thanks MuratoreEd)
 	- N-Rage supports controller hotplug and keeps bindings of disconnected controllers.
 	- Faster loading of recently used savestates. (thanks MuratoreEd)
-	- Reworked XAudio2 buffering in AziAudio, fixed WaveOut crashes. (thanks Ozzie for help with testing)
+	- Reworked XAudio2 buffering in AziAudio to reduce crackling. (thanks Ozzie for testing)
 	- Fixed Parallel RDP crash on Vulkan 1.1.
 	- Fixed settings being wiped when changing RA mode/updating. (thanks serpals for reporting)
 
