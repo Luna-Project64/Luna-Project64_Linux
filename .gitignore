@@ -3,3 +3,4 @@ release
 release-debug
 _testing
 _scripts
+.DS_Store

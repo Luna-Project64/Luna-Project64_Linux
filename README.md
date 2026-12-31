@@ -36,3 +36,42 @@ export DOWS=${PWD}/dows/dows-release
 sh ./build.sh
 ```
 
+# How to build on macOS
+
+Only ARM64 (Apple silicon) is supported. No container is needed, but Xcode (the full one, MoltenVK needs it) and [CMake](https://cmake.org/download/) are.
+Nothing from Homebrew is used: libpng, freetype, libjpeg-turbo, libtiff, MoltenVK and bison are downloaded as sources with pinned checksums and built by `dows/scripts/build-deps-macos.sh`.
+
+The result works on macOS 12 and later, `MACOSX_DEPLOYMENT_TARGET` changes that.
+
+Fetch the sources and the tags as in step 0 above, then
+
+```
+./build_sdk_macos.sh
+./build_macos.sh
+./release/Project64
+```
+
+`build_macos.sh` can also build single projects, for example `./build_macos.sh GLideN64`. That does not update `release`.
+
+Differences from Linux:
+
+- Command is the Alt key, so Command+Enter switches to fullscreen.
+- Settings and saves are in `~/.dows/Luna-Project64`, as on Linux.
+- For a keyboard, pick "Luna DInput" as the input plugin.
+- ParaLLEl-RDP runs on Vulkan with MoltenVK. As on other systems, it needs "Graphic HLE" to be disabled in the plugin settings.
+
+## Making Luna.app
+
+```
+./package_macos.sh
+```
+
+puts `Luna.app` and a DMG to `build/macos/package`. Without a certificate it is only good for local tests. For a release:
+
+1. Create a "Developer ID Application" certificate in Xcode: Settings, Accounts, Manage Certificates.
+2. Save the notarization credentials once, it asks for an app-specific password: `xcrun notarytool store-credentials luna --apple-id <apple id> --team-id <team id>`
+3. Run
+
+```
+SIGN_IDENTITY="Developer ID Application: <name> (<team id>)" NOTARY_PROFILE=luna ./package_macos.sh
+```
