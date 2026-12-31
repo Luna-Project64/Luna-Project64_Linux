@@ -48,6 +48,7 @@ build pj64-parallelrdp
 build LMapper
 build Luna-DirectInput8
 build nrage-input
+build pj64raphnetraw
 build RAIntegration
 build_nofast Luna-Project64
 
@@ -63,6 +64,8 @@ publish_ex GFX pj64-parallelrdp pj64-parallel-rdp
 publish Input LMapper
 publish_ex Input Luna-DirectInput8 LunaDInput
 publish_ex Input nrage-input NRage_Input_V2.4
+publish_ex Input pj64raphnetraw pj64raphnetraw
+publish_ex Input pj64raphnetraw pj64raphnetraw_1player
 publish RSP parallel-rsp
 
 cp ./build/Luna-Project64/libluna.so ./release

@@ -28,3 +28,6 @@
 [submodule "RAIntegration"]
 	path = RAIntegration
 	url = git@github.com:aglab2/RAIntegration.git
+[submodule "pj64raphnetraw"]
+	path = pj64raphnetraw
+	url = git@github.com:Luna-Project64/pj64raphnetraw.git
