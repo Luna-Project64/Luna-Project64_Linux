@@ -31,3 +31,6 @@
 [submodule "pj64raphnetraw"]
 	path = pj64raphnetraw
 	url = git@github.com:Luna-Project64/pj64raphnetraw.git
+[submodule "LunaUpdater"]
+	path = LunaUpdater
+	url = git@github.com:Luna-Project64/LunaUpdater.cpp.git

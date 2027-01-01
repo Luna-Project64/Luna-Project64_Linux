@@ -36,6 +36,17 @@ export DOWS=${PWD}/dows/dows-release
 sh ./build.sh
 ```
 
+# How to release
+
+The tag is `v` and the version from `Luna-Project64/Source/Project64-core/VersionLuna.h`, for example `v3.7.5`.
+Users are notified when one of these three numbers has increased.
+
+For a silent update add a fourth number: `v3.7.5.1` for 3.7.5a, `v3.7.5.2` for 3.7.5b. Users of 3.7.5 are not notified,
+users of 3.7.4 are. The letter goes to `VERSION_LUNA_HOTFIX` and the title of the release, but not to the tag: the old
+updater for Windows shows an error for tags with letters.
+
+Attach the contents of `release` as `Project64.zip`, without a folder inside.
+
 # How to build on macOS
 
 Only ARM64 (Apple silicon) is supported. No container is needed, but Xcode (the full one, MoltenVK needs it) and [CMake](https://cmake.org/download/) are.

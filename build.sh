@@ -51,6 +51,7 @@ build nrage-input
 build pj64raphnetraw
 build RAIntegration
 build_nofast Luna-Project64
+build_nofast LunaUpdater
 
 rm -rf ./release
 cp -r ./template ./release
@@ -73,6 +74,8 @@ cp ./build/Luna-Project64/luna.res ./release
 cp ./build/RAIntegration/libra.so ./release
 cp ./build/RAIntegration/ra.res ./release
 cp ./build/Luna-Project64/Project64 ./release
+cp ./build/LunaUpdater/LunaU ./release
+cp ./build/LunaUpdater/LunaU.res ./release
 
 strip_symbols() {
 	rm -rf ./release-debug
